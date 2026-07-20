@@ -131,6 +131,16 @@ For frontend:
       - i.e. `http://localhost:8080/api/messages/latest`
    - GraphQL Playground: `http://localhost:8080/graphql`
 
+#### Restarting a Backend
+
+Both backends listen on port 8080, and a `Ctrl+C` doesn't always fully release it (e.g. if the process was backgrounded or got stuck). If you see `Port 8080 was already in use` on startup, kill whatever's still bound to the port first:
+
+```bash
+lsof -ti:8080 | xargs -r kill -9
+```
+
+Then start the backend (`./gradlew bootRun --console=plain` or `poetry run uvicorn src.app.main:app --reload --port 8080`) as normal.
+
 ### Running the Frontend
 
 1. **Install Dependencies**:

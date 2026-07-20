@@ -13,7 +13,7 @@ class CorsConfig : WebMvcConfigurer {
 
     override fun addCorsMappings(registry: CorsRegistry) {
         registry.addMapping("/**")
-            .allowedOriginPatterns("http://localhost:[*]")
+            .allowedOriginPatterns("http://localhost:[*]", "https://*.app.github.dev")
             .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
             .allowedHeaders("*")
             .allowCredentials(true)
@@ -25,6 +25,7 @@ class CorsConfig : WebMvcConfigurer {
         val source = UrlBasedCorsConfigurationSource()
         val config = CorsConfiguration()
         config.addAllowedOriginPattern("http://localhost:[*]")
+        config.addAllowedOriginPattern("https://*.app.github.dev")
         config.addAllowedMethod("*")
         config.addAllowedHeader("*")
         config.allowCredentials = true
