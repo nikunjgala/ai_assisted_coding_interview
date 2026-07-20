@@ -22,6 +22,23 @@ brex-interview-playground/
 │   │           ├── graphql/         # GraphQL schema
 │   │           └── schema/          # Database schema
 │   └── test/                        # Test files
+├── backend-java/     # Pure Java Spring Boot Backend (Alternative)
+│   ├── src/
+│   │   └── main/
+│   │       ├── java/
+│   │       │   └── brex/interview/
+│   │       │       ├── config/      # Application configuration
+│   │       │       ├── rest/        # REST controllers
+│   │       │       ├── graphql/     # GraphQL resolvers
+│   │       │       ├── model/       # Domain models
+│   │       │       ├── dto/         # Data transfer objects
+│   │       │       ├── repository/  # Data access layer
+│   │       │       ├── service/     # Business logic
+│   │       │       └── converter/   # Entity <-> DTO conversion
+│   │       └── resources/
+│   │           ├── graphql/         # GraphQL schema
+│   │           └── schema/          # Database schema
+│   └── test/                        # Test files
 ├── backend-python/   # Python FastAPI Backend (Alternative)
 │   ├── src/
 │   │   └── app/
@@ -46,11 +63,18 @@ brex-interview-playground/
 
 ### Backend Options
 
-You can choose between two backend implementations:
+You can choose between three backend implementations:
 
 #### Kotlin Spring Boot Backend
 
 The Kotlin backend is a Spring Boot application that provides:
+- REST and GraphQL APIs for simple message operations
+- H2 in-memory database
+- Basic message CRUD functionality
+
+#### Pure Java Spring Boot Backend (Alternative)
+
+The Java backend is a Spring Boot application (Java 21, no Kotlin) that provides the same REST and GraphQL API surface as the Kotlin backend:
 - REST and GraphQL APIs for simple message operations
 - H2 in-memory database
 - Basic message CRUD functionality
@@ -76,6 +100,10 @@ The frontend is built with the T3 Stack, featuring:
 
 For Kotlin backend:
 - JDK 11 or higher
+- Gradle (for building the project)
+
+For Java backend:
+- JDK 21 (managed via the Gradle toolchain)
 - Gradle (for building the project)
 
 For Python backend:
@@ -108,7 +136,25 @@ For frontend:
       - i.e. `http://localhost:8080/api/messages/latest`
    - GraphQL API: `http://localhost:8080/graphql`
 
-#### Option 2: Python Backend
+#### Option 2: Java Backend
+
+1. **Build the Project**:
+   ```bash
+   cd backend-java
+   ./gradlew build
+   ```
+
+2. **Run the Application**:
+   ```bash
+   ./gradlew bootRun --console=plain
+   ```
+
+3. **Access the Application**:
+   - REST API: `http://localhost:8080/api/`
+      - i.e. `http://localhost:8080/api/messages/latest`
+   - GraphQL API: `http://localhost:8080/graphql`
+
+#### Option 3: Python Backend
 
 1. **Install Poetry** (if not already installed):
    ```bash
@@ -133,13 +179,13 @@ For frontend:
 
 #### Restarting a Backend
 
-Both backends listen on port 8080, and a `Ctrl+C` doesn't always fully release it (e.g. if the process was backgrounded or got stuck). If you see `Port 8080 was already in use` on startup, kill whatever's still bound to the port first:
+All three backends listen on port 8080, and a `Ctrl+C` doesn't always fully release it (e.g. if the process was backgrounded or got stuck). Only run one backend at a time. If you see `Port 8080 was already in use` on startup, kill whatever's still bound to the port first:
 
 ```bash
 lsof -ti:8080 | xargs -r kill -9
 ```
 
-Then start the backend (`./gradlew bootRun --console=plain` or `poetry run uvicorn src.app.main:app --reload --port 8080`) as normal.
+Then start the backend (`./gradlew bootRun --console=plain` for Kotlin/Java, or `poetry run uvicorn src.app.main:app --reload --port 8080` for Python) as normal.
 
 ### Running the Frontend
 
@@ -168,6 +214,7 @@ Then start the backend (`./gradlew bootRun --console=plain` or `poetry run uvico
 #### Testing GraphQL
 - Access the GraphQL IDE:
   - For Kotlin backend: `http://localhost:8080/graphiql`
+  - For Java backend: `http://localhost:8080/graphiql`
   - For Python backend: `http://localhost:8080/graphql`
 
 - **Example Query**:
@@ -197,6 +244,12 @@ Then start the backend (`./gradlew bootRun --console=plain` or `poetry run uvico
 #### Kotlin Backend Tests:
 ```bash
 cd backend-kotlin
+./gradlew test
+```
+
+#### Java Backend Tests:
+```bash
+cd backend-java
 ./gradlew test
 ```
 
