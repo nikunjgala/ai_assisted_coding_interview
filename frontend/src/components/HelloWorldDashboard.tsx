@@ -5,7 +5,8 @@ import { useQuery, useMutation } from '@apollo/client';
 import { GET_LATEST_MESSAGES, CREATE_MESSAGE } from '~/graphql/queries';
 import type { 
   GetLatestMessagesQuery, 
-  CreateMessageMutation
+  CreateMessageMutation,
+  Message
 } from '~/generated/graphql';
 
 export default function HelloWorldDashboard() {
@@ -29,7 +30,7 @@ export default function HelloWorldDashboard() {
           type: 'success', 
           text: 'Message created successfully!' 
         });
-        refetchMessages();
+        void refetchMessages();
       }
     } catch (error) {
       setMessage({ 
@@ -45,20 +46,22 @@ export default function HelloWorldDashboard() {
     return <div className="flex justify-center items-center min-h-screen">Loading...</div>;
   }
 
+  const latestMessagesList = (messagesData?.latestMessages ?? []) as Array<Message | null>;
+
   return (
     <div className="min-h-screen bg-gray-50 p-6">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-gray-900">Brex Interview Playground</h1>
-          <p className="text-gray-600">Let's start hacking!</p>
+          <p className="text-gray-600">Let&apos;s start hacking!</p>
         </div>
 
         {/* Create Message Card */}
         <div className="bg-white rounded-lg shadow-lg p-6 mb-6">
           <h2 className="text-xl font-semibold text-gray-900 mb-4">Create Message</h2>
           <button
-            onClick={handleCreateMessage}
+            onClick={() => { void handleCreateMessage(); }}
             disabled={isCreating}
             className="bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
           >
@@ -81,16 +84,16 @@ export default function HelloWorldDashboard() {
         <div className="bg-white rounded-lg shadow-lg p-6">
           <h3 className="text-lg font-semibold text-gray-900 mb-4">Recent Messages</h3>
           
-          {!messagesData?.latestMessages?.length ? (
+          {latestMessagesList.length === 0 ? (
             <p className="text-gray-500 text-center py-8">No messages yet</p>
           ) : (
             <div className="space-y-3">
-              {messagesData.latestMessages.map((message: any) => message && (
-                <div key={message.id} className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+              {latestMessagesList.map((msg) => msg && (
+                <div key={msg.id} className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
                   <div className="flex-1">
-                    <p className="font-medium text-gray-900">{message.content}</p>
+                    <p className="font-medium text-gray-900">{msg.content}</p>
                     <p className="text-sm text-gray-500">
-                      {message.createdAt && new Date(message.createdAt).toLocaleDateString()}
+                      {msg.createdAt && new Date(msg.createdAt).toLocaleDateString()}
                     </p>
                   </div>
                 </div>
